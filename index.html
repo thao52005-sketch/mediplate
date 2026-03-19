@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediPlate — AI-Powered Nutrition Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green:   #2E7D6E;
+    --green-d: #1d5247;
+    --green-l: #e8f4f2;
+    --teal:    #6EC6C1;
+    --teal-l:  #d4efee;
+    --amber:   #F5A623;
+    --amber-l: #fef4e3;
+    --cream:   #F7FAF9;
+    --sand:    #EDE8DF;
+    --earth:   #8B7355;
+    --charcoal:#333333;
+    --mid:     #666;
+    --light:   #999;
+    --white:   #ffffff;
+    --r-sm: 8px;
+    --r-md: 16px;
+    --r-lg: 28px;
+    --r-xl: 48px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 68px;
+    background: rgba(247,250,249,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(46,125,110,0.1);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(46,125,110,0.08); }
+
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--charcoal);
+  }
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    flex-shrink: 0;
+  }
+  .logo-icon svg { width: 22px; height: 22px; }
+  .logo-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 700; font-size: 20px;
+    letter-spacing: -0.3px;
+  }
+  .logo-name span { color: var(--green); }
+
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a {
+    text-decoration: none; color: var(--mid);
+    font-size: 14px; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green); color: var(--white) !important;
+    padding: 9px 22px; border-radius: var(--r-xl);
+    font-size: 14px !important; font-weight: 500 !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { background: var(--green-d) !important; transform: translateY(-1px); }
+
+  .hamburger { display: none; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--charcoal); margin: 5px 0; border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 5vw 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(110,198,193,0.15) 0%, transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--amber-l);
+    border: 1px solid rgba(245,166,35,0.3);
+    color: #b87800;
+    font-size: 12px; font-weight: 500;
+    padding: 6px 14px; border-radius: var(--r-xl);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.3px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--amber);
+    border-radius: 50%;
+  }
+
+  .hero-headline {
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    margin-bottom: 1.25rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--green);
+  }
+
+  .hero-sub {
+    font-size: 17px; color: var(--mid);
+    max-width: 480px; margin-bottom: 2.5rem;
+    line-height: 1.7;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: var(--r-xl);
+    font-size: 15px; font-weight: 500;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover {
+    background: var(--green-d);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(46,125,110,0.25);
+  }
+  .btn-primary svg { width: 16px; height: 16px; }
+
+  .btn-ghost {
+    color: var(--green);
+    font-size: 15px; font-weight: 500;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: gap 0.2s;
+  }
+  .btn-ghost:hover { gap: 10px; }
+  .btn-ghost::after { content: '→'; }
+
+  .hero-visual {
+    position: relative;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .phone-mockup {
+    background: var(--white);
+    border-radius: 40px;
+    border: 2px solid rgba(46,125,110,0.12);
+    box-shadow: 0 32px 80px rgba(46,125,110,0.12), 0 4px 16px rgba(0,0,0,0.06);
+    padding: 28px 20px;
+    max-width: 280px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .phone-notch {
+    width: 80px; height: 8px;
+    background: var(--sand);
+    border-radius: 10px;
+    margin: 0 auto 20px;
+  }
+
+  .app-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px;
+  }
+  .app-greeting { font-size: 13px; color: var(--light); }
+  .app-greeting strong { display: block; color: var(--charcoal); font-size: 15px; }
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--green));
+  }
+
+  .score-ring {
+    width: 100px; height: 100px;
+    margin: 0 auto 16px;
+    position: relative;
+  }
+  .score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .score-ring circle { fill: none; stroke-width: 8; stroke-linecap: round; }
+  .ring-bg { stroke: var(--green-l); }
+  .ring-fill { stroke: var(--green); stroke-dasharray: 251; stroke-dashoffset: 50; }
+  .score-label {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    text-align: center;
+  }
+  .score-label strong { display: block; font-size: 22px; font-weight: 700; color: var(--green); }
+  .score-label span { font-size: 10px; color: var(--light); }
+
+  .nutrients {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    margin-bottom: 14px;
+  }
+  .nutrient-chip {
+    background: var(--cream);
+    border-radius: var(--r-sm);
+    padding: 8px 10px;
+  }
+  .nutrient-chip .label { font-size: 10px; color: var(--light); margin-bottom: 4px; }
+  .nutrient-chip .val { font-size: 13px; font-weight: 500; color: var(--charcoal); }
+  .nutrient-chip .bar { height: 3px; border-radius: 2px; background: var(--teal-l); margin-top: 4px; }
+  .nutrient-chip .bar-fill { height: 100%; border-radius: 2px; background: var(--teal); }
+
+  .alert-chip {
+    background: var(--amber-l);
+    border-radius: var(--r-sm);
+    padding: 10px 12px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: #b87800;
+  }
+  .alert-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
+
+  .floating-tag {
+    position: absolute;
+    background: var(--white);
+    border-radius: var(--r-md);
+    padding: 10px 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; gap: 6px;
+    animation: float 3s ease-in-out infinite;
+  }
+  .floating-tag.t1 { top: -20px; right: -30px; color: var(--green); }
+  .floating-tag.t2 { bottom: 20px; left: -40px; color: #b87800; animation-delay: 1.5s; }
+  .tag-icon { font-size: 16px; }
+
+  /* ── STATS ── */
+  .stats-bar {
+    background: var(--green);
+    padding: 28px 5vw;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    text-align: center;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--white); line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-num span { color: var(--teal); }
+  .stat-desc { font-size: 13px; color: rgba(255,255,255,0.7); }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 100px 5vw; }
+
+  .section-label {
+    display: inline-block;
+    font-size: 12px; font-weight: 500; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--green);
+    background: var(--green-l);
+    padding: 5px 14px; border-radius: var(--r-xl);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    letter-spacing: -0.8px;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 17px; color: var(--mid);
+    max-width: 560px; line-height: 1.7;
+  }
+
+  /* ── PROBLEM ── */
+  .problem { background: var(--sand); }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  .problem-visual {
+    position: relative;
+  }
+  .stat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat-card {
+    background: var(--white);
+    border-radius: var(--r-md);
+    padding: 20px;
+    border: 1px solid rgba(46,125,110,0.08);
+  }
+  .stat-card .big { font-family: 'Fraunces', serif; font-size: 2.4rem; font-weight: 700; color: var(--green); }
+  .stat-card .caption { font-size: 13px; color: var(--mid); margin-top: 4px; }
+  .stat-card.accent { background: var(--green); }
+  .stat-card.accent .big { color: var(--teal); }
+  .stat-card.accent .caption { color: rgba(255,255,255,0.7); }
+
+  .problem-points { list-style: none; }
+  .problem-points li {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(46,125,110,0.1);
+  }
+  .problem-points li:last-child { border-bottom: none; }
+  .point-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--green-l);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 16px;
+  }
+  .point-text strong { display: block; font-size: 15px; margin-bottom: 2px; }
+  .point-text span { font-size: 13px; color: var(--mid); }
+
+  /* ── FEATURES ── */
+  .features-header { text-align: center; margin-bottom: 3rem; }
+  .features-header .section-sub { margin: 0 auto; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .feature-card {
+    background: var(--white);
+    border-radius: var(--r-lg);
+    padding: 36px 28px;
+    border: 1px solid rgba(46,125,110,0.08);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--green), var(--teal));
+  }
+  .feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(46,125,110,0.12);
+  }
+  .feature-card.highlighted { background: var(--green); color: var(--white); }
+  .feature-card.highlighted::before { background: var(--teal); }
+  .feature-card.highlighted .fc-title { color: var(--white); }
+  .feature-card.highlighted .fc-desc { color: rgba(255,255,255,0.75); }
+  .feature-card.highlighted .fc-icon { background: rgba(255,255,255,0.15); }
+
+  .fc-icon {
+    width: 52px; height: 52px;
+    background: var(--green-l);
+    border-radius: var(--r-md);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 20px;
+  }
+  .fc-title { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+  .fc-desc { font-size: 14px; color: var(--mid); line-height: 1.65; }
+
+  /* ── HOW IT WORKS ── */
+  .how { background: var(--green-l); }
+  .how-header { text-align: center; margin-bottom: 3.5rem; }
+  .how-header .section-sub { margin: 0 auto; }
+
+  .steps {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute; top: 32px; left: 15%; right: 15%;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--teal) 0, var(--teal) 8px, transparent 8px, transparent 16px);
+  }
+
+  .step {
+    text-align: center; position: relative;
+  }
+  .step-num {
+    width: 64px; height: 64px;
+    background: var(--green); color: var(--white);
+    font-family: 'Fraunces', serif;
+    font-size: 24px; font-weight: 700;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    position: relative; z-index: 1;
+    box-shadow: 0 0 0 8px var(--green-l);
+  }
+  .step h3 { font-size: 18px; margin-bottom: 10px; }
+  .step p { font-size: 14px; color: var(--mid); line-height: 1.65; max-width: 220px; margin: 0 auto; }
+
+  /* ── TESTIMONIAL ── */
+  .testimonial { background: var(--charcoal); }
+  .testimonial-inner {
+    max-width: 780px; margin: 0 auto; text-align: center;
+  }
+  .quote-mark {
+    font-family: 'Fraunces', serif;
+    font-size: 120px; line-height: 0.6;
+    color: var(--teal); opacity: 0.3;
+    display: block; margin-bottom: 1rem;
+  }
+  .quote-text {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.5;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+  .quote-author { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .author-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--green));
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white); font-weight: 600; font-size: 16px;
+  }
+  .author-info { text-align: left; }
+  .author-info strong { display: block; color: var(--white); font-size: 15px; }
+  .author-info span { font-size: 13px; color: rgba(255,255,255,0.5); }
+  .sdg-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(110,198,193,0.15);
+    border: 1px solid rgba(110,198,193,0.3);
+    color: var(--teal);
+    font-size: 12px; padding: 4px 12px; border-radius: var(--r-xl);
+    margin-bottom: 2rem;
+  }
+
+  /* ── SIGNUP ── */
+  .signup { background: var(--white); }
+  .signup-inner {
+    max-width: 640px; margin: 0 auto; text-align: center;
+  }
+  .signup-inner .section-title { margin-bottom: 0.75rem; }
+  .signup-inner .section-sub { margin: 0 auto 2.5rem; }
+
+  .form-row {
+    display: flex; gap: 12px;
+    background: var(--cream);
+    border: 1.5px solid rgba(46,125,110,0.15);
+    border-radius: var(--r-xl);
+    padding: 6px 6px 6px 20px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-row:focus-within {
+    border-color: var(--green);
+    box-shadow: 0 0 0 4px rgba(46,125,110,0.08);
+  }
+  .form-row input {
+    flex: 1; border: none; background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; color: var(--charcoal);
+    outline: none;
+  }
+  .form-row input::placeholder { color: var(--light); }
+  .form-row button {
+    background: var(--green); color: var(--white);
+    border: none; cursor: pointer;
+    padding: 12px 24px; border-radius: var(--r-xl);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .form-row button:hover { background: var(--green-d); transform: scale(1.02); }
+  .form-note { font-size: 12px; color: var(--light); margin-top: 12px; }
+
+  .success-msg {
+    display: none;
+    background: var(--green-l);
+    border: 1px solid rgba(46,125,110,0.2);
+    color: var(--green);
+    padding: 14px 20px; border-radius: var(--r-md);
+    font-size: 14px; font-weight: 500;
+    margin-top: 16px;
+  }
+
+  .trust-row {
+    display: flex; align-items: center; justify-content: center; gap: 24px;
+    margin-top: 2rem; flex-wrap: wrap;
+  }
+  .trust-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--light); }
+  .trust-item::before { content: '✓'; color: var(--green); font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    padding: 60px 5vw 30px;
+    color: rgba(255,255,255,0.6);
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 3rem;
+  }
+  .footer-brand .logo-name { color: var(--white); font-size: 22px; }
+  .footer-brand p { font-size: 14px; margin-top: 12px; line-height: 1.7; }
+  .footer-sdg {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(46,125,110,0.2);
+    border: 1px solid rgba(46,125,110,0.3);
+    color: var(--teal);
+    font-size: 11px; font-weight: 500; letter-spacing: 0.5px;
+    padding: 6px 12px; border-radius: var(--r-xl);
+    margin-top: 16px;
+  }
+  .footer-col h4 { font-family: 'Fraunces', serif; font-size: 16px; color: var(--white); margin-bottom: 16px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.5); text-decoration: none;
+    font-size: 14px; transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--teal); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom a { color: var(--teal); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-d1 { transition-delay: 0.1s; }
+  .reveal-d2 { transition-delay: 0.2s; }
+  .reveal-d3 { transition-delay: 0.3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 100px; }
+    .hero-sub { max-width: 100%; }
+    .hero-actions { justify-content: center; }
+    .hero-visual { display: none; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .problem-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .steps::before { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: fixed; top: 68px; left: 0; right: 0;
+      background: var(--white); padding: 20px 5vw;
+      border-bottom: 1px solid rgba(46,125,110,0.1);
+      gap: 1rem; align-items: flex-start;
+    }
+  }
+  @media (max-width: 560px) {
+    .stats-bar { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .form-row { flex-direction: column; padding: 12px; border-radius: var(--r-lg); }
+    .form-row button { width: 100%; }
+    .stat-cards { grid-template-columns: 1fr; }
+    section { padding: 70px 5vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="11" cy="11" r="9" stroke="white" stroke-width="1.5"/>
+        <path d="M5 11h12M11 5v12" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M7 8.5c1.5 0 3 1 4 1s2.5-1 4-1" stroke="#6EC6C1" stroke-width="1" stroke-linecap="round"/>
+        <path d="M7 13.5c1.5 0 3-1 4-1s2.5 1 4 1" stroke="#6EC6C1" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="logo-name">Medi<span>Plate</span></span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#problem">Problem</a>
+    <a href="#features">Features</a>
+    <a href="#how">How It Works</a>
+    <a href="#signup" class="nav-cta">Join Waitlist</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">UN SDG 3 — Good Health &amp; Well-being</div>
+    <h1 class="hero-headline">
+      Your plate,<br>
+      <em>intelligently</em><br>
+      decoded.
+    </h1>
+    <p class="hero-sub">MediPlate uses AI and biometric data to give you personalised nutrition insights — turning every meal into a step toward better health.</p>
+    <div class="hero-actions">
+      <a href="#signup" class="btn-primary">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        Get Early Access
+      </a>
+      <a href="#how" class="btn-ghost">See how it works</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="phone-mockup">
+      <div class="phone-notch"></div>
+      <div class="app-header">
+        <div class="app-greeting">
+          <span>Good morning,</span>
+          <strong>Sarah 👋</strong>
+        </div>
+        <div class="avatar"></div>
+      </div>
+      <div class="score-ring">
+        <svg viewBox="0 0 100 100">
+          <circle class="ring-bg" cx="50" cy="50" r="40"/>
+          <circle class="ring-fill" cx="50" cy="50" r="40"/>
+        </svg>
+        <div class="score-label">
+          <strong>82</strong>
+          <span>Health Score</span>
+        </div>
+      </div>
+      <div class="nutrients">
+        <div class="nutrient-chip">
+          <div class="label">Protein</div>
+          <div class="val">68g / 80g</div>
+          <div class="bar"><div class="bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="nutrient-chip">
+          <div class="label">Carbs</div>
+          <div class="val">190g / 220g</div>
+          <div class="bar"><div class="bar-fill" style="width:86%"></div></div>
+        </div>
+        <div class="nutrient-chip">
+          <div class="label">Fats</div>
+          <div class="val">42g / 65g</div>
+          <div class="bar"><div class="bar-fill" style="width:65%"></div></div>
+        </div>
+        <div class="nutrient-chip">
+          <div class="label">Fibre</div>
+          <div class="val">18g / 30g</div>
+          <div class="bar"><div class="bar-fill" style="width:60%"></div></div>
+        </div>
+      </div>
+      <div class="alert-chip">
+        <div class="alert-dot"></div>
+        Iron intake low — try spinach tonight
+      </div>
+    </div>
+    <div class="floating-tag t1">
+      <span class="tag-icon">🧠</span> AI Insight
+    </div>
+    <div class="floating-tag t2">
+      <span class="tag-icon">⚡</span> Real-time tracking
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-num">2.0<span>B+</span></div>
+    <div class="stat-desc">People affected by micronutrient deficiency worldwide</div>
+  </div>
+  <div class="stat-item reveal reveal-d1">
+    <div class="stat-num">74<span>%</span></div>
+    <div class="stat-desc">Of chronic diseases are linked to poor diet and nutrition</div>
+  </div>
+  <div class="stat-item reveal reveal-d2">
+    <div class="stat-num">$3<span>T</span></div>
+    <div class="stat-desc">Annual global cost of diet-related disease burden</div>
+  </div>
+  <div class="stat-item reveal reveal-d3">
+    <div class="stat-num">1<span>in 4</span></div>
+    <div class="stat-desc">Adults cannot identify a nutritious meal without guidance</div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="problem-grid">
+    <div class="reveal">
+      <span class="section-label">The Problem</span>
+      <h2 class="section-title">Nutrition tracking is broken — and it's costing lives</h2>
+      <p class="section-sub">Existing apps are too generic, too tedious, and completely disconnected from your individual biology. MediPlate changes that.</p>
+      <ul class="problem-points" style="margin-top: 2rem;">
+        <li>
+          <div class="point-icon">🚫</div>
+          <div class="point-text">
+            <strong>One-size-fits-all guidance</strong>
+            <span>Generic RDAs ignore your age, genetics, and health conditions entirely.</span>
+          </div>
+        </li>
+        <li>
+          <div class="point-icon">⏱️</div>
+          <div class="point-text">
+            <strong>Manual logging is unsustainable</strong>
+            <span>92% of users abandon calorie apps within 3 weeks due to friction.</span>
+          </div>
+        </li>
+        <li>
+          <div class="point-icon">🔗</div>
+          <div class="point-text">
+            <strong>No connection to real health outcomes</strong>
+            <span>Knowing your macros means nothing without biometric context.</span>
+          </div>
+        </li>
+        <li>
+          <div class="point-icon">🌍</div>
+          <div class="point-text">
+            <strong>SDG 3 is falling behind</strong>
+            <span>Without accessible preventive tools, global health targets will be missed by decades.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="problem-visual reveal reveal-d2">
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="big">92%</div>
+          <div class="caption">Users quit traditional food diaries within a month</div>
+        </div>
+        <div class="stat-card accent">
+          <div class="big">3x</div>
+          <div class="caption">More effective with personalised nutritional guidance</div>
+        </div>
+        <div class="stat-card accent" style="background: var(--teal);">
+          <div class="big" style="color: var(--white);">450M</div>
+          <div class="caption" style="color: rgba(255,255,255,0.8);">People living with diabetes, many diet-preventable</div>
+        </div>
+        <div class="stat-card">
+          <div class="big">8min</div>
+          <div class="caption">Avg. time wasted daily on manual nutrition logging</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-header reveal">
+    <span class="section-label">The Solution</span>
+    <h2 class="section-title">Intelligence, personalised to you</h2>
+    <p class="section-sub">MediPlate combines computer vision, AI, and your biometric data to deliver health guidance that actually fits your life.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="fc-icon">📸</div>
+      <h3 class="fc-title">Snap-to-analyse meals</h3>
+      <p class="fc-desc">Point your camera at any plate and our computer vision AI identifies every ingredient, portion, and nutrient in under 3 seconds — no barcode scanning, no manual entry.</p>
+    </div>
+    <div class="feature-card highlighted reveal reveal-d1">
+      <div class="fc-icon" style="background: rgba(255,255,255,0.15); font-size: 24px;">🧬</div>
+      <h3 class="fc-title">Biometric-linked insights</h3>
+      <p class="fc-desc">Syncs with your wearables, blood tests, and health records to contextualise nutrition data — giving you guidance based on your actual physiology, not population averages.</p>
+    </div>
+    <div class="feature-card reveal reveal-d2">
+      <div class="fc-icon">🚦</div>
+      <h3 class="fc-title">Traffic-light health scoring</h3>
+      <p class="fc-desc">Every meal gets an intuitive Green / Amber / Red health score with plain-English explanations and actionable recommendations tailored to your personal health goals.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-header reveal">
+    <span class="section-label">How It Works</span>
+    <h2 class="section-title">Three steps to smarter nutrition</h2>
+    <p class="section-sub">From plate to insight in moments — no friction, no guesswork, no generic advice.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <h3>Photograph your meal</h3>
+      <p>Open the app and snap a photo. Our AI instantly identifies every ingredient, portion size, and preparation method.</p>
+    </div>
+    <div class="step reveal reveal-d1">
+      <div class="step-num">2</div>
+      <h3>Get personalised analysis</h3>
+      <p>MediPlate cross-references your biometrics, health goals, and medical history to generate a unique nutritional breakdown just for you.</p>
+    </div>
+    <div class="step reveal reveal-d2">
+      <div class="step-num">3</div>
+      <h3>Act on your insights</h3>
+      <p>Receive clear recommendations, meal swaps, and weekly trends. Watch your health score — and your wellbeing — steadily improve.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="testimonial-inner reveal">
+    <div class="sdg-badge">🌱 Aligned with UN SDG 3: Good Health &amp; Well-being</div>
+    <span class="quote-mark">"</span>
+    <p class="quote-text">MediPlate didn't just change how I eat — it changed how I understand my own body. For the first time, nutrition advice felt like it was actually meant for me.</p>
+    <div class="quote-author">
+      <div class="author-avatar">AP</div>
+      <div class="author-info">
+        <strong>Dr. Aisha Patel</strong>
+        <span>GP &amp; Digital Health Advocate, NHS Birmingham</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section class="signup" id="signup">
+  <div class="signup-inner reveal">
+    <span class="section-label">Early Access</span>
+    <h2 class="section-title">Be the first to experience it</h2>
+    <p class="section-sub">Join our waitlist today and get free premium access for your first 3 months at launch.</p>
+
+    <form id="signupForm" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <input type="email" id="emailInput" placeholder="Enter your email address" required autocomplete="email">
+        <button type="submit">Join Waitlist →</button>
+      </div>
+      <p class="form-note">No spam, ever. Unsubscribe at any time.</p>
+      <div class="success-msg" id="successMsg">
+        🎉 You're on the list! We'll be in touch very soon.
+      </div>
+    </form>
+
+    <div class="trust-row">
+      <span class="trust-item">GDPR compliant</span>
+      <span class="trust-item">NHS-aligned standards</span>
+      <span class="trust-item">Free during beta</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" stroke="white" stroke-width="1.5"/><path d="M5 11h12M11 5v12" stroke="white" stroke-width="1.5" stroke-linecap="round"/><path d="M7 8.5c1.5 0 3 1 4 1s2.5-1 4-1" stroke="#6EC6C1" stroke-width="1" stroke-linecap="round"/><path d="M7 13.5c1.5 0 3-1 4-1s2.5 1 4 1" stroke="#6EC6C1" stroke-width="1" stroke-linecap="round"/></svg>
+        </div>
+        <span class="logo-name">Medi<span>Plate</span></span>
+      </a>
+      <p>AI-powered personalised nutrition intelligence for a healthier world. Built by students, backed by science.</p>
+      <div class="footer-sdg">🌍 Supporting UN SDG 3: Good Health &amp; Well-being</div>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Roadmap</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+        <li><a href="#">GDPR</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 MediPlate. All rights reserved. Student Startup Project.</span>
+    <span>Made with 🌱 for a healthier world · <a href="#">hello@mediplate.co.uk</a></span>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const email = document.getElementById('emailInput').value;
+    if (!email) return;
+    const msg = document.getElementById('successMsg');
+    msg.style.display = 'block';
+    document.getElementById('signupForm').querySelector('button').textContent = 'You\'re in! 🎉';
+    document.getElementById('signupForm').querySelector('button').style.background = 'var(--teal)';
+    document.getElementById('emailInput').disabled = true;
+  }
+
+  // Animate ring on load
+  window.addEventListener('load', () => {
+    const ring = document.querySelector('.ring-fill');
+    if (ring) {
+      ring.style.transition = 'stroke-dashoffset 1.5s cubic-bezier(0.4,0,0.2,1) 0.5s';
+    }
+  });
+</script>
+</body>
+</html>
